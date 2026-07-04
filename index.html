@@ -1,183 +1,132 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
+<title>LORDTONY — low-level code artisan</title>
+<link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
-<script src="image-slot.js"></script>
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #05000f; overflow-x: hidden; }
-  ::selection { background: #ff4fd8; color: #05000f; }
-  ::-webkit-scrollbar { width: 14px; }
-  ::-webkit-scrollbar-track { background: #12002e; }
-  ::-webkit-scrollbar-thumb { background: linear-gradient(#29fff5,#ff4fd8); border: 2px solid #12002e; }
-  a { color: inherit; }
-  @keyframes gridscroll { 0% { background-position: 0 0; } 100% { background-position: 0 80px; } }
-  @keyframes sunbob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-14px); } }
-  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-  @keyframes marqueeRev { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
-  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0.15; } }
-  @keyframes spin3d { 0% { transform: rotateX(0) rotateY(0); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
-  @keyframes spinY { 0% { transform: rotateY(0); } 100% { transform: rotateY(360deg); } }
-  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
-  @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
-  @keyframes flick { 0%,100% { opacity: 0.05; } 50% { opacity: 0.12; } }
-  @keyframes glitchA { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-4px,2px); } 40% { transform: translate(3px,-3px); } 60% { transform: translate(-2px,-2px); } 80% { transform: translate(2px,3px); } }
-  @keyframes glitchB { 0%,100% { transform: translate(0,0); } 25% { transform: translate(4px,-2px); } 50% { transform: translate(-3px,3px); } 75% { transform: translate(3px,2px); } }
-  @keyframes eq { 0% { height: 8%; } 100% { height: 100%; } }
-  @keyframes ravehue { 0% { filter: hue-rotate(0deg) saturate(1.4); } 100% { filter: hue-rotate(360deg) saturate(1.4); } }
-  @keyframes chadspin { 0% { transform: translate(-50%,-50%) rotate(-8deg) scale(1); } 50% { transform: translate(-50%,-50%) rotate(8deg) scale(1.08); } 100% { transform: translate(-50%,-50%) rotate(-8deg) scale(1); } }
-  @keyframes rainbow { 0% { color:#ff4fd8; } 25% { color:#29fff5; } 50% { color:#ffe74c; } 75% { color:#b06bff; } 100% { color:#ff4fd8; } }
-</style>
-</helmet>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<div style="position:fixed; inset:0; z-index:0; overflow:hidden; background:linear-gradient(180deg,#b46fb0 0%,#c877bd 20%,#e589c9 40%,#ff9ed6 52%,#ffb0d8 57.4%,#8fd9e6 57.5%,#79cfe0 100%);">
-  <div style="position:absolute; left:50%; bottom:42.6%; width:330px; height:330px; border-radius:50%; transform:translateX(-50%); background:linear-gradient(180deg,#ffe98a 0%,#ffd77e 38%,#ff9fd0 78%,#ff8fcb 100%); box-shadow:0 0 70px 8px rgba(255,200,150,0.35); animation:sunbob 6s ease-in-out infinite;"></div>
-  <div style="position:absolute; left:50%; bottom:42.6%; width:330px; height:330px; transform:translateX(-50%); background:repeating-linear-gradient(180deg, transparent 0 24px, rgba(198,120,189,0.55) 24px 32px); border-radius:50%; opacity:0.9; mask:linear-gradient(180deg,transparent 0 50%, #000 50%); -webkit-mask:linear-gradient(180deg,transparent 0 50%, #000 50%); animation:sunbob 6s ease-in-out infinite;"></div>
-  <div style="position:absolute; left:-25%; right:-25%; bottom:0; height:42.5%; background-image:linear-gradient(90deg, rgba(255,79,191,0.7) 1px, transparent 1px), linear-gradient(0deg, rgba(255,79,191,0.7) 1px, transparent 1px); background-size:80px 80px; transform:perspective(320px) rotateX(74deg); transform-origin:bottom; animation:gridscroll 1.2s linear infinite;"></div>
+<div class="bg-fixed">
+  <div class="bg-sun"></div>
+  <div class="bg-sun-stripes"></div>
+  <div class="bg-grid"></div>
 </div>
 
-<div style="position:fixed; inset:0; z-index:9997; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0 1px, transparent 1px 3px);"></div>
-<div style="position:fixed; inset:0; z-index:9997; pointer-events:none; background:#29fff5; mix-blend-mode:overlay; animation:flick 0.18s steps(2) infinite;"></div>
-<div style="position:fixed; left:0; right:0; top:0; height:120px; z-index:9997; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,0.14), transparent); animation:scan 5.5s linear infinite;"></div>
-<div style="position:fixed; inset:0; z-index:9997; pointer-events:none; box-shadow:inset 0 0 220px 40px rgba(0,0,0,0.6);"></div>
+<div class="crt-scanlines"></div>
+<div class="crt-flicker"></div>
+<div class="crt-scan-band"></div>
+<div class="crt-vignette"></div>
 
 <!-- floating wireframe shapes -->
-<div style="position:fixed; top:16%; left:6%; z-index:1; pointer-events:none; perspective:600px; animation:floaty 7s ease-in-out infinite;">
-  <div style="width:90px; height:90px; transform-style:preserve-3d; animation:spin3d 9s linear infinite;">
-    <div style="position:absolute; inset:0; border:2px solid #29fff5; box-shadow:0 0 12px #29fff5; transform:translateZ(45px);"></div>
-    <div style="position:absolute; inset:0; border:2px solid #ff4fd8; box-shadow:0 0 12px #ff4fd8; transform:translateZ(-45px);"></div>
-    <div style="position:absolute; inset:0; border:2px solid #ffe74c; transform:rotateY(90deg) translateZ(45px);"></div>
-    <div style="position:absolute; inset:0; border:2px solid #ffe74c; transform:rotateY(90deg) translateZ(-45px);"></div>
+<div class="shape-cube-wrap">
+  <div class="shape-cube">
+    <div class="f1"></div>
+    <div class="f2"></div>
+    <div class="f3"></div>
+    <div class="f4"></div>
   </div>
 </div>
-<div style="position:fixed; top:60%; right:7%; z-index:1; pointer-events:none; animation:floaty 9s ease-in-out infinite;">
-  <div style="width:0; height:0; border-left:44px solid transparent; border-right:44px solid transparent; border-bottom:76px solid rgba(255,79,216,0.15); filter:drop-shadow(0 0 10px #ff4fd8); animation:spinY 6s linear infinite;"></div>
-</div>
-<div style="position:fixed; top:40%; right:16%; z-index:1; pointer-events:none; width:64px; height:64px; border:2px solid #b06bff; border-radius:50%; box-shadow:0 0 16px #b06bff, inset 0 0 16px #b06bff; animation:floaty 5.5s ease-in-out infinite;"></div>
+<div class="shape-triangle-wrap"><div class="shape-triangle"></div></div>
+<div class="shape-ring"></div>
 
-<div id="lt-root" style="position:relative; z-index:2; font-family:'VT323',monospace; color:#eafcff;">
+<div id="lt-root">
 
   <!-- top marquee -->
-  <div style="overflow:hidden; white-space:nowrap; background:#05000f; border-bottom:3px solid #ff4fd8; box-shadow:0 0 20px #ff4fd8;">
-    <div style="display:inline-block; animation:marquee 22s linear infinite; font-family:'Press Start 2P',monospace; font-size:13px; color:#29fff5; padding:12px 0;">
-      <span style="padding:0 34px;">★ WELCOME 2 MY SITE ★ 6502 4 LYFE ★ ASSEMBLY OR DEATH ★ HACK THE PLANET ★ 現代のコンピュー ★ NO JAVASCRIPT WAS HARMED ★ SEGFAULT SPEEDRUN ANY% ★ WELCOME 2 MY SITE ★ 6502 4 LYFE ★ ASSEMBLY OR DEATH ★ HACK THE PLANET ★ 現代のコンピュー ★ NO JAVASCRIPT WAS HARMED ★ SEGFAULT SPEEDRUN ANY% ★ </span>
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>★ WELCOME 2 MY SITE ★ 6502 4 LYFE ★ ASSEMBLY OR DEATH ★ HACK THE PLANET ★ 現代のコンピュー ★ NO JAVASCRIPT WAS HARMED ★ SEGFAULT SPEEDRUN ANY% ★ WELCOME 2 MY SITE ★ 6502 4 LYFE ★ ASSEMBLY OR DEATH ★ HACK THE PLANET ★ 現代のコンピュー ★ NO JAVASCRIPT WAS HARMED ★ SEGFAULT SPEEDRUN ANY% ★ </span>
     </div>
   </div>
 
   <!-- HERO -->
-  <header style="max-width:1040px; margin:0 auto; padding:70px 24px 40px; text-align:center;">
-    <div style="position:relative; display:inline-block; line-height:1;">
-      <span style="position:absolute; inset:0; font-family:'Press Start 2P',monospace; font-size:64px; color:#29fff5; animation:glitchA 2.2s infinite; opacity:0.85;">LORDTONY</span>
-      <span style="position:absolute; inset:0; font-family:'Press Start 2P',monospace; font-size:64px; color:#ff2fb0; animation:glitchB 1.7s infinite; opacity:0.85;">LORDTONY</span>
-      <span style="position:relative; font-family:'Press Start 2P',monospace; font-size:64px; color:#fff; text-shadow:0 0 18px #ff4fd8;">LORDTONY</span>
+  <header class="hero">
+    <div class="wordmark-box">
+      <span class="wordmark layer-a">LORD<br class="wordmark-break">TONY</span>
+      <span class="wordmark layer-b">LORD<br class="wordmark-break">TONY</span>
+      <span class="wordmark layer-main">LORD<br class="wordmark-break">TONY</span>
     </div>
-    <div style="margin-top:20px; font-family:'Noto Sans JP',sans-serif; font-size:22px; letter-spacing:8px; color:#ffe74c; text-shadow:0 0 10px #ff8a3d;">低 級 コ ー ド ・ 職 人</div>
+    <div class="hero-subtitle">低 級 コ ー ド ・ 職 人</div>
 
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:28px; margin-top:36px;">
-      <image-slot id="lt-avatar" src="https://avatars.githubusercontent.com/u/1827627?v=4" style="width:150px; height:150px; border:4px solid #29fff5; box-shadow:0 0 26px #29fff5;" shape="rect" placeholder="drop ur face"></image-slot>
-      <div style="max-width:460px; text-align:left; font-size:24px; line-height:1.25; color:#eafcff; text-shadow:0 0 6px rgba(41,255,245,0.4);">
-        Reverse-engineer, ROM-hacker &amp; certified <span style="color:#ff4fd8;">bit-fiddler</span>. I write assembly for consoles that stopped being manufactured before I was born, then shave the lag off frame by frame. If it segfaults, that&rsquo;s a <span style="color:#ffe74c;">feature</span>.
+    <div class="hero-bio-row">
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/1827627?v=4" alt="LORDTONY">
+      <div class="bio">
+        Reverse-engineer, ROM-hacker &amp; certified <span class="accent-magenta">bit-fiddler</span>. I write assembly for consoles that stopped being manufactured before I was born, then shave the lag off frame by frame. If it segfaults, that&rsquo;s a <span class="accent-yellow">feature</span>.
       </div>
     </div>
 
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin-top:34px;">
-      <span style="font-family:'Press Start 2P',monospace; font-size:9px; padding:8px 12px; background:#ff2fb0; color:#05000f; border:2px solid #fff; box-shadow:3px 3px 0 #29fff5; animation:blink 1s steps(1) infinite;">▶ UNDER CONSTRUCTION</span>
-      <span style="font-family:'Press Start 2P',monospace; font-size:9px; padding:8px 12px; background:#0a0a55; color:#29fff5; border:2px solid #29fff5;">BEST VIEWED IN NETSCAPE 4</span>
-      <span style="font-family:'Press Start 2P',monospace; font-size:9px; padding:8px 12px; background:#111; color:#ffe74c; border:2px solid #ffe74c;">800×600</span>
-      <span style="font-family:'Press Start 2P',monospace; font-size:9px; padding:8px 12px; background:#008000; color:#fff; border:2px solid #fff; animation:blink 0.6s steps(1) infinite;">● ONLINE</span>
+    <div class="badge-row">
+      <span class="badge construction">▶ UNDER CONSTRUCTION</span>
+      <span class="badge netscape">BEST VIEWED IN NETSCAPE 4</span>
+      <span class="badge resolution">800×600</span>
+      <span class="badge online">● ONLINE</span>
     </div>
   </header>
 
   <!-- marquee divider -->
-  <div style="overflow:hidden; white-space:nowrap; background:#12002e; border-top:2px solid #29fff5; border-bottom:2px solid #29fff5;">
-    <div style="display:inline-block; animation:marqueeRev 18s linear infinite; font-family:'VT323',monospace; font-size:26px; color:#ff4fd8; padding:6px 0;">
-      <span style="padding:0 26px;">// PROJECTS.EXE // 完璧を目指す // PROJECTS.EXE // 完璧を目指す // PROJECTS.EXE // 完璧を目指す // PROJECTS.EXE // 完璧を目指す // </span>
-    </div>
+  <div class="marquee-divider magenta">
+    <div class="track rev"><span>// PROJECTS.EXE // 完璧を目指す // PROJECTS.EXE // 完璧を目指す // PROJECTS.EXE // 完璧を目指す // PROJECTS.EXE // 完璧を目指す // </span></div>
   </div>
 
-  <!-- FEATURED PROJECTS -->
-  <section style="max-width:1040px; margin:0 auto; padding:56px 24px 20px;">
-    <h2 style="font-family:'Press Start 2P',monospace; font-size:22px; color:#ffe74c; text-shadow:4px 4px 0 #ff2fb0; margin:0 0 8px;">★ FEATURED HACKS ★</h2>
-    <p style="font-size:22px; color:#29fff5; margin:0 0 30px;">the two you should actually click on &darr;</p>
-
-    <div style="display:flex; flex-direction:column; gap:34px;">
-      <sc-for list="{{ featured }}" as="p" hint-placeholder-count="2">
-        <div style="background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; box-shadow:0 0 30px rgba(255,79,216,0.5), 8px 8px 0 rgba(0,0,0,0.5);">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(90deg,#12008a,#7a12c8); padding:6px 8px;">
-            <span style="font-family:'VT323',monospace; font-size:22px; color:#fff; letter-spacing:1px;">C:\HACKS\{{ p.name }}.asm</span>
-            <span style="display:flex; gap:4px;">
-              <span style="width:20px; height:18px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:12px; text-align:center; color:#000;">_</span>
-              <span style="width:20px; height:18px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:12px; text-align:center; color:#000;">□</span>
-              <span style="width:20px; height:18px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:12px; text-align:center; color:#000;">×</span>
-            </span>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:20px; padding:20px; color:#0a0a0a;">
-            <image-slot id="{{ p.slot }}" style="width:220px; height:150px; flex:0 0 auto; border:2px solid #5a5a5a;" shape="rect" placeholder="screenshot.png"></image-slot>
-            <div style="flex:1 1 300px; min-width:260px;">
-              <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
-                <h3 style="font-family:'Press Start 2P',monospace; font-size:16px; color:#12008a; margin:0;">{{ p.name }}</h3>
-                <span style="font-family:'Noto Sans JP',sans-serif; font-size:18px; color:#a01aa0;">{{ p.jp }}</span>
-              </div>
-              <div style="display:flex; gap:8px; margin:10px 0 12px; flex-wrap:wrap;">
-                <span style="font-family:'Press Start 2P',monospace; font-size:8px; background:#12008a; color:#29fff5; padding:5px 8px;">{{ p.lang }}</span>
-                <span style="font-family:'Press Start 2P',monospace; font-size:8px; background:#ff2fb0; color:#fff; padding:5px 8px;">{{ p.badge }}</span>
-              </div>
-              <p style="font-family:'VT323',monospace; font-size:22px; line-height:1.15; color:#1a1a1a; margin:0 0 16px;">{{ p.desc }}</p>
-              <a href="{{ p.url }}" target="_blank" rel="noopener" style="display:inline-block; font-family:'Press Start 2P',monospace; font-size:10px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:10px 14px;">&gt; VIEW SOURCE</a>
-            </div>
-          </div>
-        </div>
-      </sc-for>
-    </div>
+  <!-- FEATURED PROJECTS (populated by script.js from FEATURED_PROJECTS) -->
+  <section class="section featured">
+    <h2 class="h-featured">★ FEATURED HACKS ★</h2>
+    <p class="h-sub">the two you should actually click on &darr;</p>
+    <div class="featured-list" id="featured-list"></div>
   </section>
 
-  <!-- MORE PROJECTS -->
-  <section style="max-width:1040px; margin:0 auto; padding:34px 24px 20px;">
-    <h2 style="font-family:'Press Start 2P',monospace; font-size:18px; color:#29fff5; text-shadow:3px 3px 0 #12008a; margin:0 0 26px;">&#9642; MORE JUNK IN THE DRAWER</h2>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px;">
-      <sc-for list="{{ more }}" as="p" hint-placeholder-count="3">
-        <div style="background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; box-shadow:5px 5px 0 rgba(0,0,0,0.5); display:flex; flex-direction:column;">
-          <div style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#5a5a5a,#7a12c8); padding:5px 8px;">
-            <span style="font-family:'VT323',monospace; font-size:19px; color:#fff;">{{ p.name }}.exe</span>
-            <span style="width:18px; height:16px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:11px; text-align:center; color:#000;">×</span>
-          </div>
-          <div style="padding:14px 16px; color:#0a0a0a; flex:1; display:flex; flex-direction:column;">
-            <span style="font-family:'Press Start 2P',monospace; font-size:8px; align-self:flex-start; background:#12008a; color:#29fff5; padding:5px 7px; margin-bottom:10px;">{{ p.lang }}</span>
-            <p style="font-family:'VT323',monospace; font-size:21px; line-height:1.15; color:#1a1a1a; margin:0 0 14px; flex:1;">{{ p.desc }}</p>
-            <a href="{{ p.url }}" target="_blank" rel="noopener" style="align-self:flex-start; font-family:'Press Start 2P',monospace; font-size:9px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:9px 12px;">&gt; SRC</a>
-          </div>
-        </div>
-      </sc-for>
+  <!-- MORE PROJECTS (populated by script.js from MORE_PROJECTS) -->
+  <section class="section">
+    <h2 class="h-more">&#9642; MORE JUNK IN THE DRAWER</h2>
+    <div class="more-grid" id="more-list"></div>
+  </section>
+
+  <!-- marquee divider -->
+  <div class="marquee-divider cyan">
+    <div class="track fwd"><span>// VIDEOS.MP4 // 動画アーカイブ // VIDEOS.MP4 // 動画アーカイブ // VIDEOS.MP4 // 動画アーカイブ // VIDEOS.MP4 // 動画アーカイブ // </span></div>
+  </div>
+
+  <!-- VIDEO ARCHIVE / media player (populated by script.js from VIDEO_ARCHIVE) -->
+  <section class="section">
+    <div style="margin:0 0 26px;">
+      <h2 class="h-videos">▶ VIDEO ARCHIVE ▶</h2>
+      <p class="h-videos-sub">CTF writeups, save-file crimes &amp; terminal nonsense &mdash; the clips too feral for a project window</p>
+    </div>
+    <div class="media-player">
+      <div class="media-player-head">
+        <span class="media-player-title">◈ LT_MEDIA PLAYER ◈ [archive.pls]</span>
+        <span class="media-player-count" id="media-count"></span>
+      </div>
+      <div class="media-tabs" id="media-tabs"></div>
+      <div class="media-list" id="media-list"></div>
+      <div class="media-status">
+        <span>▶ NOW SHOWING: <span id="media-status-label"></span></span>
+        <a href="https://www.youtube.com/@lordtony8276/videos" target="_blank" rel="noopener">↗ full channel on youtube</a>
+      </div>
     </div>
   </section>
 
   <!-- NOW PLAYING -->
-  <section style="max-width:720px; margin:40px auto; padding:0 24px;">
-    <div style="background:#1a1030; border:2px solid #29fff5; box-shadow:0 0 26px #29fff5;">
-      <div style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#7a12c8,#12008a); padding:5px 8px;">
-        <span style="font-family:'VT323',monospace; font-size:20px; color:#29fff5;">◈ NOW PLAYING ◈ [ll_amp v0.98]</span>
-        <span style="font-family:'Press Start 2P',monospace; font-size:8px; color:#ffe74c;">128 KBPS</span>
+  <section class="now-playing-section">
+    <div class="now-playing">
+      <div class="now-playing-head">
+        <span class="now-playing-title">◈ NOW PLAYING ◈ [ll_amp v0.98]</span>
+        <span class="now-playing-kbps">128 KBPS</span>
       </div>
-      <div style="padding:16px;">
-        <div style="overflow:hidden; white-space:nowrap; background:#05000f; border:1px inset #29fff5; padding:6px 0; margin-bottom:12px;">
-          <div style="display:inline-block; animation:marquee 12s linear infinite; font-family:'VT323',monospace; font-size:24px; color:#29fff5;">
-            <span style="padding:0 30px;">リサフランク420 / 現代のコンピュー — MACINTOSH PLUS ▓▒░ 420 / 現代のコンピュー ▓▒░ リサフランク420 / 現代のコンピュー — MACINTOSH PLUS ▓▒░ 420 / 現代のコンピュー ▓▒░ </span>
-          </div>
+      <div class="now-playing-body">
+        <div class="track-marquee">
+          <div class="track-marquee-track"><span>リサフランク420 / 現代のコンピュー — MACINTOSH PLUS ▓▒░ 420 / 現代のコンピュー ▓▒░ リサフランク420 / 現代のコンピュー — MACINTOSH PLUS ▓▒░ 420 / 現代のコンピュー ▓▒░ </span></div>
         </div>
-        <div style="display:flex; align-items:flex-end; gap:16px;">
-          <button onClick="{{ togglePlay }}" style="cursor:pointer; font-family:'Press Start 2P',monospace; font-size:16px; color:#05000f; background:#29fff5; border:2px solid #fff; border-right-color:#0a7; border-bottom-color:#0a7; width:56px; height:56px;">{{ playLabel }}</button>
-          <div style="flex:1; height:56px; display:flex; align-items:flex-end; gap:3px;">{{ eqBars }}</div>
+        <div class="player-controls">
+          <button id="play-btn" class="play-btn" type="button" aria-label="Play or pause">❚❚</button>
+          <div class="equalizer" id="equalizer"></div>
         </div>
-        <div style="display:flex; justify-content:space-between; font-family:'VT323',monospace; font-size:20px; color:#ff4fd8; margin-top:10px;">
+        <div class="player-time-row">
           <span>01:33</span><span>&mdash; A E S T H E T I C &mdash;</span><span>04:20</span>
         </div>
       </div>
@@ -185,153 +134,62 @@
   </section>
 
   <!-- FOOTER / WEBRING -->
-  <footer style="border-top:3px solid #ff4fd8; box-shadow:0 0 20px #ff4fd8; margin-top:20px; padding:34px 24px 60px; text-align:center; background:rgba(5,0,15,0.72);">
-    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:22px;">
-      <span style="font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#000; color:#29fff5; border:1px solid #29fff5;">☆ 6502 WEBRING ☆</span>
-      <span style="font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#ff2fb0; color:#fff; border:1px solid #fff;">POWERED BY ASM</span>
-      <span style="font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#0a0a55; color:#ffe74c; border:1px solid #ffe74c;">NO THOUGHTS, JUST VIBES</span>
-      <a href="https://github.com/LordTony" target="_blank" rel="noopener" style="text-decoration:none; font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#161616; color:#fff; border:1px solid #666;">◱ GITHUB</a>
+  <footer class="site-footer">
+    <div class="webring-row">
+      <span class="webring-chip dark">☆ 6502 WEBRING ☆</span>
+      <span class="webring-chip magenta">POWERED BY ASM</span>
+      <a href="https://github.com/LordTony" target="_blank" rel="noopener" class="webring-chip github">◱ GITHUB</a>
+      <a href="https://www.youtube.com/@lordtony8276/videos" target="_blank" rel="noopener" class="webring-chip youtube">▶ YOUTUBE</a>
     </div>
-    <div style="font-family:'VT323',monospace; font-size:24px; color:#29fff5;">
-      YOU ARE VISITOR # <span style="font-family:'Press Start 2P',monospace; font-size:16px; letter-spacing:3px; color:#ffe74c; background:#000; padding:4px 8px; border:1px solid #ffe74c;">{{ hitsStr }}</span>
+    <div class="visitor-row">
+      YOU ARE VISITOR # <span class="visitor-count" id="visitor-count">00000000</span>
     </div>
-    <div style="font-family:'VT323',monospace; font-size:20px; color:#ff4fd8; margin-top:14px;">© 1998&ndash;20XX LORDTONY // hand-coded in a text editor while you slept</div>
-    <div style="margin-top:16px; font-family:'VT323',monospace; font-size:18px; color:#7a6a9a;">
-      psst &mdash; try <span style="color:#29fff5;">↑ ↑ ↓ ↓ ← → ← → B A</span> &nbsp;·&nbsp; or
-      <a href="#" onClick="{{ toggleRave }}" style="color:#ffe74c; cursor:pointer;">[ if u dare ]</a>
+    <div class="copyright">© 1998&ndash;20XX LORDTONY // vibe-coded at 3AM with zero adult supervision</div>
+    <div class="easter-hint">
+      psst &mdash; try <span class="keys">↑ ↑ ↓ ↓ ← → ← → B A</span> &nbsp;·&nbsp; or
+      <a href="#" id="rave-toggle">[ if u dare ]</a>
     </div>
   </footer>
 
-  <!-- RAVE MODE -->
-  <sc-if value="{{ rave }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; inset:0; z-index:9998; pointer-events:none; background:repeating-linear-gradient(45deg,rgba(255,79,216,0.16) 0 30px, rgba(41,255,245,0.16) 30px 60px);"></div>
-    <div style="position:fixed; top:0; left:0; right:0; z-index:9999; overflow:hidden; white-space:nowrap; pointer-events:none; background:#000; border-bottom:2px solid #29fff5;">
-      <div style="display:inline-block; animation:marquee 5s linear infinite; font-family:'Press Start 2P',monospace; font-size:16px; padding:8px 0;">
-        <span style="padding:0 30px; animation:rainbow 1s linear infinite;">SIGMA GRINDSET ACTIVATED ★ GYATT ★ 100% MOGGED ★ SIGMA GRINDSET ACTIVATED ★ GYATT ★ 100% MOGGED ★ SIGMA GRINDSET ACTIVATED ★ GYATT ★ 100% MOGGED ★ </span>
-      </div>
-    </div>
-    <div style="position:fixed; top:50%; left:50%; z-index:9999; transform:translate(-50%,-50%); text-align:center; animation:chadspin 1.6s ease-in-out infinite;">
-      <image-slot id="lt-gigachad" style="width:260px; height:260px; border:6px solid #fff; box-shadow:0 0 60px #ff4fd8, 0 0 120px #29fff5; filter:grayscale(0.4) contrast(1.3);" shape="rect" placeholder="drop GIGACHAD.jpg here"></image-slot>
-      <div style="margin-top:14px; font-family:'Press Start 2P',monospace; font-size:18px; animation:rainbow 0.7s linear infinite; text-shadow:0 0 12px #fff;">ASSEMBLY CHAD</div>
-      <a href="#" onClick="{{ toggleRave }}" style="display:inline-block; margin-top:12px; pointer-events:auto; font-family:'VT323',monospace; font-size:22px; color:#29fff5; cursor:pointer;">[ i can&rsquo;t handle this &mdash; exit ]</a>
-    </div>
-  </sc-if>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { rave: false, playing: true, hits: 1337000 };
 
-  componentDidMount() {
-    // hit counter
-    try {
-      let n = parseInt(localStorage.getItem('lt_hits') || '0', 10);
-      if (isNaN(n)) n = 0;
-      n += 1;
-      localStorage.setItem('lt_hits', String(n));
-      this.setState({ hits: 1337000 + n });
-    } catch (e) { this.setState({ hits: 1337042 }); }
+<!--
+  These two overlays are deliberately kept OUTSIDE #lt-root, as direct
+  children of <body>. Rave mode applies a CSS `filter` (via the ravehue
+  animation) to #lt-root, and per the CSS spec, giving an element a filter
+  makes it a new containing block for any `position:fixed` descendants —
+  their "fixed" positioning would then resolve against #lt-root's (huge,
+  full-page-height) box instead of the actual viewport, shooting them off
+  screen. Keeping these as siblings of #lt-root avoids that entirely.
+-->
 
-    // konami code
-    const seq = ['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];
-    let idx = 0;
-    this._key = (e) => {
-      const k = (e.key || '').toLowerCase();
-      if (k === seq[idx]) {
-        idx++;
-        if (idx === seq.length) { idx = 0; this.setState(s => ({ rave: !s.rave })); }
-      } else {
-        idx = (k === seq[0]) ? 1 : 0;
-      }
-    };
-    window.addEventListener('keydown', this._key);
+<!-- CAUGHT ON TAPE popup (opened/populated by script.js) -->
+<div class="tape-popup" id="tape-popup" hidden>
+  <div class="tape-head">
+    <span class="tape-title" id="tape-title"></span>
+    <span class="tape-btns">
+      <span class="tape-btn">_</span>
+      <span class="tape-btn">□</span>
+      <a href="#" class="tape-btn tape-close">×</a>
+    </span>
+  </div>
+  <div class="tape-body" id="tape-body"></div>
+  <div class="tape-footer" id="tape-count"></div>
+</div>
 
-    // cursor trail
-    const glyphs = ['\u2605', '\u2726', '\u25c6', '\u2727', '\u2606', '\u25b2', '\u25cf'];
-    const colors = ['#ff4fd8', '#29fff5', '#ffe74c', '#b06bff'];
-    let last = 0;
-    this._move = (e) => {
-      const t = Date.now();
-      if (t - last < 30) return;
-      last = t;
-      const s = document.createElement('div');
-      s.textContent = glyphs[(Math.random() * glyphs.length) | 0];
-      s.style.cssText = 'position:fixed;left:' + e.clientX + 'px;top:' + e.clientY + 'px;pointer-events:none;z-index:99998;font-size:' + (12 + Math.random() * 16) + 'px;color:' + colors[(Math.random() * colors.length) | 0] + ';transform:translate(-50%,-50%);text-shadow:0 0 8px currentColor;transition:opacity .7s ease, transform .7s ease;will-change:transform,opacity;';
-      document.body.appendChild(s);
-      const dx = (Math.random() * 40 - 20) | 0;
-      const dy = (20 + Math.random() * 34) | 0;
-      const rot = (Math.random() * 220 - 110) | 0;
-      requestAnimationFrame(() => {
-        s.style.opacity = '0';
-        s.style.transform = 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(.35) rotate(' + rot + 'deg)';
-      });
-      setTimeout(() => s.remove(), 760);
-    };
-    window.addEventListener('mousemove', this._move);
-  }
+<!-- RAVE MODE (Konami code or footer link) -->
+<div class="rave-overlay" id="rave-overlay" hidden>
+  <div class="rave-stripes"></div>
+  <div class="rave-marquee">
+    <div class="rave-marquee-track"><span>SIGMA GRINDSET ACTIVATED ★ GYATT ★ 100% MOGGED ★ SIGMA GRINDSET ACTIVATED ★ GYATT ★ 100% MOGGED ★ SIGMA GRINDSET ACTIVATED ★ GYATT ★ 100% MOGGED ★ </span></div>
+  </div>
+  <div class="rave-chad">
+    <img src="assets/gigachad.jpg" alt="Assembly Chad">
+    <div class="rave-chad-caption">ASSEMBLY CHAD</div>
+    <a href="#" id="rave-exit" class="rave-exit">[ i can&rsquo;t handle this &mdash; exit ]</a>
+  </div>
+</div>
 
-  componentDidUpdate(prevProps, prevState) {
-    if (prevState.rave !== this.state.rave) {
-      const el = document.getElementById('lt-root');
-      if (el) el.style.animation = this.state.rave ? 'ravehue 1.1s linear infinite' : '';
-    }
-  }
-
-  componentWillUnmount() {
-    if (this._key) window.removeEventListener('keydown', this._key);
-    if (this._move) window.removeEventListener('mousemove', this._move);
-  }
-
-  renderVals() {
-    const featured = [
-      {
-        name: 'MMBN3-PERFECT', slot: 'shot-mmbn', lang: 'ASSEMBLY', badge: 'GBA ROM HACK', jp: '\u5b8c\u5168\u7248',
-        desc: 'A ROM hack for Mega Man Battle Network 3: Blue that ports EVERYTHING from the White version and files down the game\u2019s sharpest frustrations. Hand-patched ARM/THUMB, one byte at a time.',
-        url: 'https://github.com/LordTony/MMBN3-Perfect'
-      },
-      {
-        name: 'LAGLESS-METROID', slot: 'shot-metroid', lang: 'ASSEMBLY', badge: 'NES / 6502', jp: '\u4f4e\u9045\u5ef6',
-        desc: 'Getting NES Metroid to run with as little lag as humanly possible \u2014 no mapper swap, no extra banks. Just brutal 6502 hand-tuning inside the original cartridge budget.',
-        url: 'https://github.com/LordTony/LaglessMetroidProject'
-      }
-    ];
-    const more = [
-      { name: 'AnniFarm', lang: 'PYTHON', desc: 'Auto-logs into D2R the instant an Annihilus charm is about to spawn. Botting, but make it patient.', url: 'https://github.com/LordTony/AnniFarm' },
-      { name: 'MegaManXRandomizer', lang: 'PYTHON', desc: 'Randomizes which weapon each Maverick hands you in Mega Man X. Chaos-certified runs only.', url: 'https://github.com/LordTony/MegaManXRandomizer' },
-      { name: 'cfast', lang: 'FORTRAN', desc: 'Consolidated Model of Fire & Smoke Transport. Yes. Fortran. No, do not ask why.', url: 'https://github.com/LordTony/cfast' }
-    ];
-
-    const playing = this.state.playing;
-    const eqBars = Array.from({ length: 22 }, (_, i) => {
-      const dur = (0.4 + (i % 5) * 0.12 + Math.random() * 0.25).toFixed(2);
-      const delay = (Math.random() * 0.6).toFixed(2);
-      const hue = ['#29fff5', '#ff4fd8', '#ffe74c', '#b06bff'][i % 4];
-      return React.createElement('div', {
-        key: i,
-        style: {
-          flex: '1',
-          height: playing ? undefined : '10%',
-          minWidth: '4px',
-          background: 'linear-gradient(180deg,' + hue + ',#12008a)',
-          boxShadow: '0 0 6px ' + hue,
-          animation: playing ? ('eq ' + dur + 's ease-in-out ' + delay + 's infinite alternate') : 'none'
-        }
-      });
-    });
-
-    return {
-      rave: this.state.rave,
-      playing,
-      playLabel: playing ? '\u275a\u275a' : '\u25b6',
-      hitsStr: String(this.state.hits).padStart(8, '0'),
-      featured,
-      more,
-      eqBars,
-      togglePlay: () => this.setState(s => ({ playing: !s.playing })),
-      toggleRave: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState(s => ({ rave: !s.rave })); }
-    };
-  }
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>

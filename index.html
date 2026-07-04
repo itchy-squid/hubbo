@@ -36,6 +36,15 @@
   @keyframes ravehue { 0% { filter: hue-rotate(0deg) saturate(1.4); } 100% { filter: hue-rotate(360deg) saturate(1.4); } }
   @keyframes chadspin { 0% { transform: translate(-50%,-50%) rotate(-8deg) scale(1); } 50% { transform: translate(-50%,-50%) rotate(8deg) scale(1.08); } 100% { transform: translate(-50%,-50%) rotate(-8deg) scale(1); } }
   @keyframes rainbow { 0% { color:#ff4fd8; } 25% { color:#29fff5; } 50% { color:#ffe74c; } 75% { color:#b06bff; } 100% { color:#ff4fd8; } }
+  @keyframes subpulse { 0%,100% { transform:scale(1) rotate(0deg); } 50% { transform:scale(1.06) rotate(-1.5deg); } }
+  @keyframes subshake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-2px); } 75% { transform:translateX(2px); } }
+  .lt-wordmark { font-size: 64px; }
+  br.lt-wordmark-break { display: none; }
+  @media (max-width: 520px) {
+    .lt-wordmark { font-size: 12vw; line-height: 1.3; }
+    #lt-wordmark-box { line-height: 1.3 !important; }
+    br.lt-wordmark-break { display: block; }
+  }
 </style>
 </helmet>
 
@@ -75,10 +84,10 @@
 
   <!-- HERO -->
   <header style="max-width:1040px; margin:0 auto; padding:70px 24px 40px; text-align:center;">
-    <div style="position:relative; display:inline-block; line-height:1;">
-      <span style="position:absolute; inset:0; font-family:'Press Start 2P',monospace; font-size:64px; color:#29fff5; animation:glitchA 2.2s infinite; opacity:0.85;">LORDTONY</span>
-      <span style="position:absolute; inset:0; font-family:'Press Start 2P',monospace; font-size:64px; color:#ff2fb0; animation:glitchB 1.7s infinite; opacity:0.85;">LORDTONY</span>
-      <span style="position:relative; font-family:'Press Start 2P',monospace; font-size:64px; color:#fff; text-shadow:0 0 18px #ff4fd8;">LORDTONY</span>
+    <div id="lt-wordmark-box" style="position:relative; display:inline-block; line-height:1; max-width:100%;">
+      <span class="lt-wordmark" style="position:absolute; inset:0; font-family:'Press Start 2P',monospace; color:#29fff5; animation:glitchA 2.2s infinite; opacity:0.85;">LORD<br class="lt-wordmark-break">TONY</span>
+      <span class="lt-wordmark" style="position:absolute; inset:0; font-family:'Press Start 2P',monospace; color:#ff2fb0; animation:glitchB 1.7s infinite; opacity:0.85;">LORD<br class="lt-wordmark-break">TONY</span>
+      <span class="lt-wordmark" style="position:relative; font-family:'Press Start 2P',monospace; color:#fff; text-shadow:0 0 18px #ff4fd8;">LORD<br class="lt-wordmark-break">TONY</span>
     </div>
     <div style="margin-top:20px; font-family:'Noto Sans JP',sans-serif; font-size:22px; letter-spacing:8px; color:#ffe74c; text-shadow:0 0 10px #ff8a3d;">低 級 コ ー ド ・ 職 人</div>
 
@@ -120,19 +129,26 @@
               <span style="width:20px; height:18px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:12px; text-align:center; color:#000;">×</span>
             </span>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:20px; padding:20px; color:#0a0a0a;">
-            <image-slot id="{{ p.slot }}" style="width:220px; height:150px; flex:0 0 auto; border:2px solid #5a5a5a;" shape="rect" placeholder="screenshot.png"></image-slot>
-            <div style="flex:1 1 300px; min-width:260px;">
-              <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
-                <h3 style="font-family:'Press Start 2P',monospace; font-size:16px; color:#12008a; margin:0;">{{ p.name }}</h3>
-                <span style="font-family:'Noto Sans JP',sans-serif; font-size:18px; color:#a01aa0;">{{ p.jp }}</span>
+          <div style="padding:20px; color:#0a0a0a;">
+            <div style="display:flex; flex-wrap:wrap; gap:20px;">
+              <image-slot id="{{ p.slot }}" style="width:220px; height:150px; flex:0 0 auto; border:2px solid #5a5a5a;" shape="rect" placeholder="screenshot.png"></image-slot>
+              <div style="flex:1 1 300px; min-width:260px;">
+                <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
+                  <h3 style="font-family:'Press Start 2P',monospace; font-size:16px; color:#12008a; margin:0;">{{ p.name }}</h3>
+                  <span style="font-family:'Noto Sans JP',sans-serif; font-size:18px; color:#a01aa0;">{{ p.jp }}</span>
+                </div>
+                <div style="display:flex; gap:8px; margin:10px 0 12px; flex-wrap:wrap;">
+                  <span style="font-family:'Press Start 2P',monospace; font-size:8px; background:#12008a; color:#29fff5; padding:5px 8px;">{{ p.lang }}</span>
+                  <span style="font-family:'Press Start 2P',monospace; font-size:8px; background:#ff2fb0; color:#fff; padding:5px 8px;">{{ p.badge }}</span>
+                </div>
+                <p style="font-family:'VT323',monospace; font-size:22px; line-height:1.15; color:#1a1a1a; margin:0 0 16px;">{{ p.desc }}</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <a href="{{ p.url }}" target="_blank" rel="noopener" style="display:inline-block; font-family:'Press Start 2P',monospace; font-size:10px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:10px 14px;">&gt; VIEW SOURCE</a>
+                  <sc-if value="{{ p.hasVids }}" hint-placeholder-val="{{ false }}">
+                    <a href="#" onClick="{{ p.openTape }}" style="display:inline-flex; align-items:center; gap:7px; font-family:'Press Start 2P',monospace; font-size:10px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:10px 14px;"><span style="color:#a01aa0;">▶</span> WATCH CLIPS ({{ p.vidCount }})</a>
+                  </sc-if>
+                </div>
               </div>
-              <div style="display:flex; gap:8px; margin:10px 0 12px; flex-wrap:wrap;">
-                <span style="font-family:'Press Start 2P',monospace; font-size:8px; background:#12008a; color:#29fff5; padding:5px 8px;">{{ p.lang }}</span>
-                <span style="font-family:'Press Start 2P',monospace; font-size:8px; background:#ff2fb0; color:#fff; padding:5px 8px;">{{ p.badge }}</span>
-              </div>
-              <p style="font-family:'VT323',monospace; font-size:22px; line-height:1.15; color:#1a1a1a; margin:0 0 16px;">{{ p.desc }}</p>
-              <a href="{{ p.url }}" target="_blank" rel="noopener" style="display:inline-block; font-family:'Press Start 2P',monospace; font-size:10px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:10px 14px;">&gt; VIEW SOURCE</a>
             </div>
           </div>
         </div>
@@ -153,10 +169,59 @@
           <div style="padding:14px 16px; color:#0a0a0a; flex:1; display:flex; flex-direction:column;">
             <span style="font-family:'Press Start 2P',monospace; font-size:8px; align-self:flex-start; background:#12008a; color:#29fff5; padding:5px 7px; margin-bottom:10px;">{{ p.lang }}</span>
             <p style="font-family:'VT323',monospace; font-size:21px; line-height:1.15; color:#1a1a1a; margin:0 0 14px; flex:1;">{{ p.desc }}</p>
-            <a href="{{ p.url }}" target="_blank" rel="noopener" style="align-self:flex-start; font-family:'Press Start 2P',monospace; font-size:9px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:9px 12px;">&gt; SRC</a>
+            <div style="align-self:flex-start; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="{{ p.url }}" target="_blank" rel="noopener" style="font-family:'Press Start 2P',monospace; font-size:9px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:9px 12px;">&gt; SRC</a>
+              <sc-if value="{{ p.hasVids }}" hint-placeholder-val="{{ false }}">
+                <a href="#" onClick="{{ p.openTape }}" style="display:inline-flex; align-items:center; gap:6px; font-family:'Press Start 2P',monospace; font-size:9px; text-decoration:none; color:#000; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; padding:9px 12px;"><span style="color:#a01aa0;">▶</span> CLIPS ({{ p.vidCount }})</a>
+              </sc-if>
+            </div>
           </div>
         </div>
       </sc-for>
+    </div>
+  </section>
+
+  <!-- marquee divider -->
+  <div style="overflow:hidden; white-space:nowrap; background:#12002e; border-top:2px solid #ff4fd8; border-bottom:2px solid #ff4fd8;">
+    <div style="display:inline-block; animation:marquee 20s linear infinite; font-family:'VT323',monospace; font-size:26px; color:#29fff5; padding:6px 0;">
+      <span style="padding:0 26px;">// VIDEOS.MP4 // 動画アーカイブ // VIDEOS.MP4 // 動画アーカイブ // VIDEOS.MP4 // 動画アーカイブ // VIDEOS.MP4 // 動画アーカイブ // </span>
+    </div>
+  </div>
+
+  <!-- VIDEO ARCHIVE -->
+  <section style="max-width:1040px; margin:0 auto; padding:34px 24px 20px;">
+    <div style="margin:0 0 26px;">
+      <h2 style="font-family:'Press Start 2P',monospace; font-size:18px; color:#ff4fd8; text-shadow:3px 3px 0 #12008a; margin:0 0 8px;">▶ VIDEO ARCHIVE ▶</h2>
+      <p style="font-size:22px; color:#29fff5; margin:0;">CTF writeups, save-file crimes &amp; terminal nonsense &mdash; the clips too feral for a project window</p>
+    </div>
+    <div style="background:#1a1030; border:2px solid #29fff5; box-shadow:0 0 26px #29fff5;">
+      <div style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#7a12c8,#12008a); padding:6px 8px;">
+        <span style="font-family:'VT323',monospace; font-size:20px; color:#29fff5;">◈ LT_MEDIA PLAYER ◈ [archive.pls]</span>
+        <span style="font-family:'Press Start 2P',monospace; font-size:8px; color:#ffe74c;">{{ shownCount }} / {{ totalCount }} CLIPS</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:4px; padding:9px 8px 0; background:#05000f;">
+        <sc-for list="{{ vidTabs }}" as="t" hint-placeholder-count="6">
+          <a href="#" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</a>
+        </sc-for>
+      </div>
+      <div style="background:#03020a; border-top:2px solid #29fff5; padding:6px; max-height:540px; overflow:auto;">
+        <sc-for list="{{ shownVideos }}" as="v" hint-placeholder-count="8">
+          <a href="{{ v.url }}" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:12px; text-decoration:none; padding:8px 10px; border-bottom:1px solid rgba(41,255,245,0.12);" style-hover="background:#12008a;">
+            <span style="font-family:'Press Start 2P',monospace; font-size:9px; color:#7a6a9a; width:26px; flex:0 0 auto;">{{ v.n }}</span>
+            <span style="color:#ff4fd8; font-size:14px; flex:0 0 auto;">▶</span>
+            <span style="flex:1; min-width:0;">
+              <span style="display:block; font-family:'VT323',monospace; font-size:23px; color:#29fff5; line-height:1.05; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ v.title }}</span>
+              <span style="display:block; font-family:'VT323',monospace; font-size:17px; color:#8f86b5; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ v.desc }}</span>
+            </span>
+            <span style="font-family:'Press Start 2P',monospace; font-size:7px; flex:0 0 auto; padding:4px 6px; background:{{ v.tagColor }}; color:#05000f;">{{ v.tag }}</span>
+            <span style="color:#ffe74c; font-size:13px; font-family:'Press Start 2P',monospace; flex:0 0 auto;">↗</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#12002e; border-top:2px solid #29fff5; padding:7px 10px; font-family:'VT323',monospace; font-size:19px; color:#ff4fd8;">
+        <span>▶ NOW SHOWING: {{ filterLabel }}</span>
+        <a href="https://www.youtube.com/@lordtony8276/videos" target="_blank" rel="noopener" style="text-decoration:none; color:#29fff5;">↗ full channel on youtube</a>
+      </div>
     </div>
   </section>
 
@@ -189,18 +254,42 @@
     <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:22px;">
       <span style="font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#000; color:#29fff5; border:1px solid #29fff5;">☆ 6502 WEBRING ☆</span>
       <span style="font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#ff2fb0; color:#fff; border:1px solid #fff;">POWERED BY ASM</span>
-      <span style="font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#0a0a55; color:#ffe74c; border:1px solid #ffe74c;">NO THOUGHTS, JUST VIBES</span>
       <a href="https://github.com/LordTony" target="_blank" rel="noopener" style="text-decoration:none; font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#161616; color:#fff; border:1px solid #666;">◱ GITHUB</a>
+      <a href="https://www.youtube.com/@lordtony8276/videos" target="_blank" rel="noopener" style="text-decoration:none; font-family:'Press Start 2P',monospace; font-size:8px; padding:7px 10px; background:#111; color:#ffe74c; border:1px solid #ffe74c; animation:subshake 0.5s steps(2) infinite;">▶ YOUTUBE</a>
     </div>
     <div style="font-family:'VT323',monospace; font-size:24px; color:#29fff5;">
       YOU ARE VISITOR # <span style="font-family:'Press Start 2P',monospace; font-size:16px; letter-spacing:3px; color:#ffe74c; background:#000; padding:4px 8px; border:1px solid #ffe74c;">{{ hitsStr }}</span>
     </div>
-    <div style="font-family:'VT323',monospace; font-size:20px; color:#ff4fd8; margin-top:14px;">© 1998&ndash;20XX LORDTONY // hand-coded in a text editor while you slept</div>
+    <div style="font-family:'VT323',monospace; font-size:20px; color:#ff4fd8; margin-top:14px;">© 1998&ndash;20XX LORDTONY // vibe-coded at 3AM with zero adult supervision</div>
     <div style="margin-top:16px; font-family:'VT323',monospace; font-size:18px; color:#7a6a9a;">
       psst &mdash; try <span style="color:#29fff5;">↑ ↑ ↓ ↓ ← → ← → B A</span> &nbsp;·&nbsp; or
       <a href="#" onClick="{{ toggleRave }}" style="color:#ffe74c; cursor:pointer;">[ if u dare ]</a>
     </div>
   </footer>
+
+  <!-- CAUGHT ON TAPE POPUP -->
+  <sc-if value="{{ tapeOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ tapeStyle }}">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(90deg,#7a12c8,#12008a); padding:7px 8px;">
+        <span style="font-family:'VT323',monospace; font-size:21px; color:#29fff5; letter-spacing:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">▶ CAUGHT ON TAPE — {{ tapeName }}</span>
+        <span style="display:flex; gap:4px; flex:0 0 auto;">
+          <span style="width:22px; height:20px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:12px; text-align:center; color:#000; line-height:16px;">_</span>
+          <span style="width:22px; height:20px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:12px; text-align:center; color:#000; line-height:16px;">□</span>
+          <a href="#" onClick="{{ closeTape }}" style="text-decoration:none; width:22px; height:20px; background:#c3c3c3; border:2px solid #fff; border-right-color:#5a5a5a; border-bottom-color:#5a5a5a; font-family:monospace; font-size:13px; text-align:center; color:#000; line-height:16px;">×</a>
+        </span>
+      </div>
+      <div style="background:#03020a; padding:6px; overflow:auto;">
+        <sc-for list="{{ tapeVideos }}" as="v" hint-placeholder-count="3">
+          <a href="{{ v.url }}" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:12px; text-decoration:none; padding:10px 10px; border-bottom:1px solid rgba(41,255,245,0.12);" style-hover="background:#12008a;">
+            <span style="color:#ff4fd8; font-size:14px; flex:0 0 auto;">▶</span>
+            <span style="flex:1; min-width:0; font-family:'VT323',monospace; font-size:23px; color:#29fff5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ v.title }}</span>
+            <span style="color:#ffe74c; font-size:13px; font-family:'Press Start 2P',monospace; flex:0 0 auto;">YT ↗</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="background:#12002e; border-top:2px solid #29fff5; padding:7px 10px; font-family:'VT323',monospace; font-size:18px; color:#ff4fd8;">▶ {{ tapeCount }} clips · each opens on youtube</div>
+    </div>
+  </sc-if>
 
   <!-- RAVE MODE -->
   <sc-if value="{{ rave }}" hint-placeholder-val="{{ false }}">
@@ -211,7 +300,7 @@
       </div>
     </div>
     <div style="position:fixed; top:50%; left:50%; z-index:9999; transform:translate(-50%,-50%); text-align:center; animation:chadspin 1.6s ease-in-out infinite;">
-      <image-slot id="lt-gigachad" style="width:260px; height:260px; border:6px solid #fff; box-shadow:0 0 60px #ff4fd8, 0 0 120px #29fff5; filter:grayscale(0.4) contrast(1.3);" shape="rect" placeholder="drop GIGACHAD.jpg here"></image-slot>
+      <image-slot id="lt-gigachad" src="assets/gigachad.jpg" style="width:260px; height:260px; border:6px solid #fff; box-shadow:0 0 60px #ff4fd8, 0 0 120px #29fff5; filter:grayscale(0.4) contrast(1.3);" shape="rect" placeholder="drop GIGACHAD.jpg here"></image-slot>
       <div style="margin-top:14px; font-family:'Press Start 2P',monospace; font-size:18px; animation:rainbow 0.7s linear infinite; text-shadow:0 0 12px #fff;">ASSEMBLY CHAD</div>
       <a href="#" onClick="{{ toggleRave }}" style="display:inline-block; margin-top:12px; pointer-events:auto; font-family:'VT323',monospace; font-size:22px; color:#29fff5; cursor:pointer;">[ i can&rsquo;t handle this &mdash; exit ]</a>
     </div>
@@ -220,7 +309,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { rave: false, playing: true, hits: 1337000 };
+  state = { rave: false, playing: true, hits: 1337000, vidFilter: 'ALL', openVids: null };
 
   componentDidMount() {
     // hit counter
@@ -287,19 +376,68 @@ class Component extends DCLogic {
       {
         name: 'MMBN3-PERFECT', slot: 'shot-mmbn', lang: 'ASSEMBLY', badge: 'GBA ROM HACK', jp: '\u5b8c\u5168\u7248',
         desc: 'A ROM hack for Mega Man Battle Network 3: Blue that ports EVERYTHING from the White version and files down the game\u2019s sharpest frustrations. Hand-patched ARM/THUMB, one byte at a time.',
-        url: 'https://github.com/LordTony/MMBN3-Perfect'
+        url: 'https://github.com/LordTony/MMBN3-Perfect',
+        hasVids: true, vidLabel: '6 CLIPS',
+        videos: [
+          { title: 'MistMan, uninvited guest', url: 'https://youtu.be/C9ZjnbVjECc' },
+          { title: 'Illegal chips + NeoGutsMan(?!)', url: 'https://youtu.be/SAw3_mt4iCM' },
+          { title: 'Shops, custom chips & NavRcycl', url: 'https://youtu.be/rTv-X7h4QZ0' },
+          { title: 'Big Megaman \u2014 baby\u2019s first hack', url: 'https://youtu.be/Zw-sMR6Bc14' },
+          { title: 'Style changes & hand-size knobs', url: 'https://youtu.be/8wbcg4qi31Q' },
+          { title: 'Zenny, Bug Frags & Press', url: 'https://youtu.be/MPSlhuP-AJg' }
+        ]
       },
       {
         name: 'LAGLESS-METROID', slot: 'shot-metroid', lang: 'ASSEMBLY', badge: 'NES / 6502', jp: '\u4f4e\u9045\u5ef6',
         desc: 'Getting NES Metroid to run with as little lag as humanly possible \u2014 no mapper swap, no extra banks. Just brutal 6502 hand-tuning inside the original cartridge budget.',
-        url: 'https://github.com/LordTony/LaglessMetroidProject'
+        url: 'https://github.com/LordTony/LaglessMetroidProject',
+        hasVids: false, videos: []
       }
     ];
     const more = [
-      { name: 'AnniFarm', lang: 'PYTHON', desc: 'Auto-logs into D2R the instant an Annihilus charm is about to spawn. Botting, but make it patient.', url: 'https://github.com/LordTony/AnniFarm' },
-      { name: 'MegaManXRandomizer', lang: 'PYTHON', desc: 'Randomizes which weapon each Maverick hands you in Mega Man X. Chaos-certified runs only.', url: 'https://github.com/LordTony/MegaManXRandomizer' },
-      { name: 'cfast', lang: 'FORTRAN', desc: 'Consolidated Model of Fire & Smoke Transport. Yes. Fortran. No, do not ask why.', url: 'https://github.com/LordTony/cfast' }
+      { name: 'AnniFarm', lang: 'PYTHON', desc: 'Auto-logs into D2R the instant an Annihilus charm is about to spawn. Botting, but make it patient.', url: 'https://github.com/LordTony/AnniFarm', hasVids: false, videos: [] },
+      { name: 'MegaManXRandomizer', lang: 'PYTHON', desc: 'Randomizes which weapon each Maverick hands you in Mega Man X. Chaos-certified runs only.', url: 'https://github.com/LordTony/MegaManXRandomizer', hasVids: true, videos: [
+        { title: 'Randomizer devlog (loses on cam)', url: 'https://youtu.be/sccfTn8Eg5M' },
+        { title: 'Ride Armor hack, zero profit', url: 'https://youtu.be/LtrfQOFnOOc' }
+      ] }
     ];
+    const videoList = [
+      { title: 'AmateursCTF: byte-smuggling a flag', tag: 'CTF', desc: 'No letters, no braces, no quotes \u2014 just spite until a flag falls out.', url: 'https://youtu.be/CW8zqmxoEv4' },
+      { title: 'picoCTF: a shell with no letters', tag: 'CTF', desc: 'Running commands on Linux when letters are banned. Like this.', url: 'https://youtu.be/fyRw0JmmggY' },
+      { title: 'AngstromCTF: SecureVault \u00d73', tag: 'CTF', desc: 'Solved three separate ways, because once was never enough.', url: 'https://youtu.be/7wnh4iCIK6E' },
+      { title: 'Halls of Torment save heist', tag: 'SAVE HACK', desc: 'Hacking the crap out of Halls of Torment\u2019s save file.', url: 'https://youtu.be/sx-oHRbPFbE' },
+      { title: 'HoloCure save hacking', tag: 'SAVE HACK', desc: 'Hacking Vampire Survivors \u2014 I mean HoloCure. Notice him, Kronii.', url: 'https://youtu.be/knD5x30y_20' },
+      { title: 'Wordle, submitted illegally fast', tag: 'GAME HACK', desc: 'The daily puzzle wasn\u2019t submitting fast enough, so.', url: 'https://youtu.be/s1M0JZFM9yI' },
+      { title: 'Cookie Clicker, thoroughly cheated', tag: 'GAME HACK', desc: 'Grandmas were never going to keep up anyway.', url: 'https://youtu.be/E6VL2KVURjM' },
+      { title: 'Automating Cookie Clicker fully', tag: 'GAME HACK', desc: 'The honest way to cheat: let the bot do it.', url: 'https://youtu.be/DGULJuTU1Ag' },
+      { title: 'Wordle Peaks solver: code review', tag: 'CODE', desc: 'Walking through how the auto-solver actually works.', url: 'https://youtu.be/u-eNOSqOrSk' },
+      { title: 'Wordle Peaks solver in action', tag: 'CODE', desc: 'Doing the puzzle so you don\u2019t have to.', url: 'https://youtu.be/o7ssqz94j7g' },
+      { title: 'LTRAC: C# RNG seeds deep-dive', tag: 'CODE', desc: 'Why random seeds matter more than you think.', url: 'https://youtu.be/XZD1W5VayN0' },
+      { title: 'Bad Apple in ASCII, pt.1', tag: 'ASCII', desc: 'Bad Apple in ASCII on a console \u2014 a deeply unnecessary journey.', url: 'https://youtu.be/FkNkOVj7suo' },
+      { title: 'Bad Apple on a Kali terminal', tag: 'ASCII', desc: 'ASCII Bad Apple on a Kali Terminator console. Why not.', url: 'https://youtu.be/rGJQDc-sFmY' }
+    ];
+    const tagOrder = ['CTF', 'GAME HACK', 'SAVE HACK', 'CODE', 'ASCII'];
+    const tagColors = { 'CTF': '#29fff5', 'GAME HACK': '#ffe74c', 'SAVE HACK': '#ff4fd8', 'CODE': '#6bff9e', 'ASCII': '#b06bff' };
+    const vidFilter = this.state.vidFilter;
+    const shown = (vidFilter === 'ALL') ? videoList : videoList.filter(v => v.tag === vidFilter);
+    const shownVideos = shown.map((v, i) => ({ ...v, n: String(i + 1).padStart(2, '0'), tagColor: tagColors[v.tag] || '#29fff5' }));
+    const tabBase = "display:inline-block; text-decoration:none; font-family:'Press Start 2P',monospace; font-size:8px; padding:8px 10px; border:2px solid #29fff5; border-bottom:none; cursor:pointer; letter-spacing:1px;";
+    const mkTab = (key, label) => ({
+      label: label,
+      style: tabBase + (vidFilter === key ? 'background:#29fff5; color:#05000f;' : 'background:#12002e; color:#29fff5;'),
+      onClick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ vidFilter: key }); }
+    });
+    const vidTabs = [mkTab('ALL', 'ALL ' + videoList.length)].concat(
+      tagOrder.map(t => mkTab(t, t + ' ' + videoList.filter(v => v.tag === t).length))
+    );
+
+    const addTape = (p) => Object.assign({}, p, {
+      vidCount: (p.videos || []).length,
+      openTape: (e) => { if (e && e.preventDefault) e.preventDefault(); const x = 50 + (Math.random() * 24 - 12); const y = 46 + (Math.random() * 20 - 10); this.setState({ openVids: { name: p.name, videos: p.videos, x: x, y: y } }); }
+    });
+    const featuredCards = featured.map(addTape);
+    const moreCards = more.map(addTape);
+    const tape = this.state.openVids;
 
     const playing = this.state.playing;
     const eqBars = Array.from({ length: 22 }, (_, i) => {
@@ -324,8 +462,19 @@ class Component extends DCLogic {
       playing,
       playLabel: playing ? '\u275a\u275a' : '\u25b6',
       hitsStr: String(this.state.hits).padStart(8, '0'),
-      featured,
-      more,
+      featured: featuredCards,
+      more: moreCards,
+      tapeOpen: !!tape,
+      tapeName: tape ? tape.name : '',
+      tapeVideos: tape ? tape.videos : [],
+      tapeCount: tape ? tape.videos.length : 0,
+      tapeStyle: tape ? ('position:fixed; z-index:9998; left:' + tape.x + '%; top:' + tape.y + '%; transform:translate(-50%,-50%); width:min(560px,92vw); max-height:82vh; display:flex; flex-direction:column; background:#1a1030; border:2px solid #29fff5; box-shadow:8px 8px 0 rgba(0,0,0,0.55);') : '',
+      closeTape: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ openVids: null }); },
+      shownVideos,
+      vidTabs,
+      shownCount: shown.length,
+      totalCount: videoList.length,
+      filterLabel: (vidFilter === 'ALL') ? 'ALL CLIPS' : vidFilter,
       eqBars,
       togglePlay: () => this.setState(s => ({ playing: !s.playing })),
       toggleRave: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState(s => ({ rave: !s.rave })); }
